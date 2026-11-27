@@ -1,21 +1,22 @@
+import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 import { AdminRoute, ProtectedRoute } from "./components/Guards";
 import SiteShell from "./components/SiteShell";
 import Loader from "./components/Loader";
 import { useAppContext } from "./context/AppContext";
-import AccountPage from "./pages/AccountPage";
-import AdminPage from "./pages/AdminPage";
-import CartPage from "./pages/CartPage";
-import CatalogPage from "./pages/CatalogPage";
-import CheckoutPage from "./pages/CheckoutPage";
-import ForgotPasswordPage from "./pages/ForgotPasswordPage";
-import HomePage from "./pages/HomePage";
-import LoginPage from "./pages/LoginPage";
-import NotFoundPage from "./pages/NotFoundPage";
-import ProductPage from "./pages/ProductPage";
-import ResetPasswordPage from "./pages/ResetPasswordPage";
-import SignupPage from "./pages/SignupPage";
-import VerifyOtpPage from "./pages/VerifyOtpPage";
+const AccountPage = lazy(() => import("./pages/AccountPage"));
+const AdminPage = lazy(() => import("./pages/AdminPage"));
+const CartPage = lazy(() => import("./pages/CartPage"));
+const CatalogPage = lazy(() => import("./pages/CatalogPage"));
+const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
+const ForgotPasswordPage = lazy(() => import("./pages/ForgotPasswordPage"));
+const HomePage = lazy(() => import("./pages/HomePage"));
+const LoginPage = lazy(() => import("./pages/LoginPage"));
+const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
+const ProductPage = lazy(() => import("./pages/ProductPage"));
+const ResetPasswordPage = lazy(() => import("./pages/ResetPasswordPage"));
+const SignupPage = lazy(() => import("./pages/SignupPage"));
+const VerifyOtpPage = lazy(() => import("./pages/VerifyOtpPage"));
 
 export default function App() {
   const { isBootstrapping, token } = useAppContext();
